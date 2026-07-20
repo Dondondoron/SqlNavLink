@@ -17,6 +17,7 @@ import { loadServerDefaults } from './common/setup';
 import { LS_SERVER_RESTART_DELAY } from './common/constants';
 import { getLSClientTraceLevel } from './common/utilities';
 import { createOutputChannel, onDidChangeConfiguration, registerCommand } from './common/vscodeapi';
+import { SidebarProvider } from './sidebarProvider';
 
 let lsClient: LanguageClient | undefined;
 let isRestarting = false;
@@ -37,6 +38,8 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         await lsClient?.setTrace(level);
     };
 
+    const provider = new SidebarProvider();
+
     context.subscriptions.push(
         outputChannel.onDidChangeLogLevel(async (e) => {
             await changeLogLevel(e, vscode.env.logLevel);
@@ -44,6 +47,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
         vscode.env.onDidChangeLogLevel(async (e) => {
             await changeLogLevel(outputChannel.logLevel, e);
         }),
+        vscode.window.registerWebviewViewProvider(SidebarProvider.viewType, provider),
     );
 
     // Log Server information

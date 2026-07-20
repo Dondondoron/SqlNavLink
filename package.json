@@ -1,22 +1,23 @@
 {
-    "name": "<pytool-module>",
-    "displayName": "<pytool-display-name>",
-    "description": "Linting support for python files using `<pytool-module>`.",
+    "name": "sql-nav-link",
+    "displayName": "sql-nav-link",
+    "description": "Linting support for python files using `sql-nav-link`.",
     "version": "2022.0.0-dev",
     "preview": true,
     "serverInfo": {
-        "name": "<pytool-display-name>",
-        "module": "<pytool-module>"
+        "name": "sql-nav-link",
+        "module": "sql-nav-link"
     },
-    "publisher": "<my-publisher>",
+    "publisher": "amaxrin",
     "license": "MIT",
-    "homepage": "https://github.com/<my-github>/<my-extension-project>",
+    "icon": "./media/thumb.png",
+    "homepage": "https://github.com/Dondondoron",
     "repository": {
         "type": "git",
-        "url": "https://github.com/<my-github>/<my-extension-project>.git"
+        "url": "https://github.com/Dondondoron/SqlNavLink.git"
     },
     "bugs": {
-        "url": "https://github.com/<my-github>/<my-extension-project>/issues"
+        "url": "https://github.com/Dondondoron/SqlNavLink/issues"
     },
     "galleryBanner": {
         "color": "#1e415e",
@@ -24,7 +25,7 @@
     },
     "keywords": [
         "python",
-        "<pytool-module>"
+        "sql-nav-link"
     ],
     "engines": {
         "vscode": "^1.78.0"
@@ -40,14 +41,15 @@
     "capabilities": {
         "virtualWorkspaces": {
             "supported": false,
-            "description": "Virtual Workspaces are not supported with <pytool-display-name>."
+            "description": "Virtual Workspaces are not supported with sql-nav-link."
         }
     },
     "activationEvents": [
         "onLanguage:python",
         "workspaceContains:*.py",
         "onNotebook:jupyter-notebook",
-        "onNotebook:interactive"
+        "onNotebook:interactive",
+        "onView:sql-nav-link-sidebar-view"
     ],
     "main": "./dist/extension.js",
     "scripts": {
@@ -61,18 +63,37 @@
         "lint": "eslint src",
         "format-check": "prettier --check 'src/**/*.ts' 'build/**/*.yml' '.github/**/*.yml'",
         "test": "node ./out/test/runTest.js",
-        "vsce-package": "vsce package -o <pytool-module>.vsix"
+        "vsce-package": "vsce package -o sql-nav-link.vsix"
     },
     "contributes": {
+        "viewContainers": {
+            "activitybar": [
+                {
+                    "id": "sql-nav-link-sidebar",
+                    "title": "Python Helper",
+                    "icon": "bundled/tool/resources/icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "python-helper-sidebar": [
+                {
+                    "id": "sql-nav-link-sidebar-view",
+                    "name": "My Python Tools",
+                    "icon": "bundled/tool/resources/icon.svg",
+                    "type": "webview"
+                }
+            ]
+        },
         "configuration": {
             "properties": {
-                "<pytool-module>.cwd": {
+                "sql-nav-link.cwd": {
                     "default": "${workspaceFolder}",
-                    "description": "Sets the working directory for <pytool-module>. Supported variables: `${workspaceFolder}` (workspace root) and `${fileDirname}` (directory of the current file).",
+                    "description": "Sets the working directory for sql-nav-link. Supported variables: `${workspaceFolder}` (workspace root) and `${fileDirname}` (directory of the current file).",
                     "scope": "resource",
                     "type": "string"
                 },
-                "<pytool-module>.args": {
+                "sql-nav-link.args": {
                     "default": [],
                     "description": "Arguments passed in. Each argument is a separate item in the array.",
                     "items": {
@@ -81,30 +102,30 @@
                     "scope": "resource",
                     "type": "array"
                 },
-                "<pytool-module>.path": {
+                "sql-nav-link.path": {
                     "default": [],
-                    "description": "When set to a path to <pytool-module> binary, extension will use that. NOTE: Using this option may slowdown server response time.",
+                    "description": "When set to a path to sql-nav-link binary, extension will use that. NOTE: Using this option may slowdown server response time.",
                     "scope": "resource",
                     "items": {
                         "type": "string"
                     },
                     "type": "array"
                 },
-                "<pytool-module>.importStrategy": {
+                "sql-nav-link.importStrategy": {
                     "default": "useBundled",
-                    "description": "Defines where `<pytool-module>` is imported from. This setting may be ignored if `<pytool-module>.path` is set.",
+                    "description": "Defines where `sql-nav-link` is imported from. This setting may be ignored if `sql-nav-link.path` is set.",
                     "enum": [
                         "useBundled",
                         "fromEnvironment"
                     ],
                     "enumDescriptions": [
-                        "Always use the bundled version of `<pytool-module>`.",
-                        "Use `<pytool-module>` from environment, fallback to bundled version only if `<pytool-module>` not available in the environment."
+                        "Always use the bundled version of `sql-nav-link`.",
+                        "Use `sql-nav-link` from environment, fallback to bundled version only if `sql-nav-link` not available in the environment."
                     ],
                     "scope": "window",
                     "type": "string"
                 },
-                "<pytool-module>.interpreter": {
+                "sql-nav-link.interpreter": {
                     "default": [],
                     "description": "When set to a path to python executable, extension will use that to launch the server and any subprocess.",
                     "scope": "resource",
@@ -113,7 +134,7 @@
                     },
                     "type": "array"
                 },
-                "<pytool-module>.showNotifications": {
+                "sql-nav-link.showNotifications": {
                     "default": "off",
                     "description": "Controls when notifications are shown by this extension.",
                     "enum": [
@@ -136,8 +157,8 @@
         "commands": [
             {
                 "title": "Restart Server",
-                "category": "<pytool-display-name>",
-                "command": "<pytool-module>.restart"
+                "category": "sql-nav-link",
+                "command": "sql-nav-link.restart"
             }
         ]
     },
